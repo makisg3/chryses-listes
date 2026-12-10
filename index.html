@@ -3,165 +3,239 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Χρυσές Λίστες 2018 στο Skroutz</title>
-<meta name="description" content="Κατάλογος με τα παιδικά βιβλία της Χρυσής Λίστας 2018 της Elniplex, με εξώφυλλο, κατηγορία, περίληψη, ηλικία, σελίδες, μέγεθος, χαμηλότερη τιμή Skroutz και αξιολόγηση. Κάρτες βιβλίων σε πλέγμα, με αναζήτηση και φίλτρα ηλικίας και κατηγορίας. Μοιάζει με κατάλογο βιβλιοπωλείου.">
+<title>Χρυσές Λίστες 2018–2026</title>
+<meta name="description" content="Τα βιβλία των Χρυσών Λιστών Elniplex από το 2018 ως το 2026, με περιγραφή, σύνδεσμο Elniplex, Skroutz και BestPrice.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: warm, bookish, calm — a children's bookshop catalogue
-   IDEA: a shelf catalogue — each book a card with its own cover
-   PICTURE: the covers themselves, in a dense grid
-   COLOUR and TYPE: paper white / deep shelf-green, gold accent; Literata titles + Commissioner body
-   LAYOUT: header with filters, then responsive grid of cards, oldest readers first */
-:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#141a17);--card:light-dark(#fff,#1c2420);--ink:light-dark(#1d2420,#ecefe9);--mute:light-dark(#5d6762,#a5b0aa);--line:light-dark(#e4e1d8,#2c3631);--green:light-dark(#1f4d3a,#8fcfae);--gold:light-dark(#b8860b,#e2b84d);--chip:light-dark(#eef3ef,#24302a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#141a17);--card:light-dark(#fff,#1c2420);--ink:light-dark(#1d2420,#ecefe9);--mute:light-dark(#5d6762,#a5b0aa);--line:light-dark(#e4e1d8,#2c3631);--green:light-dark(#1f4d3a,#8fcfae);--gold:light-dark(#b8860b,#e2b84d);--chip:light-dark(#eef3ef,#24302a);--now:light-dark(#1f4d3a,#b7e4c7)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Commissioner,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Literata,Georgia,serif;margin:0}
+h1,h2,h3{font-family:Literata,Georgia,serif;margin:0}
+button,input,select{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--green);color:light-dark(#f6f3ea,#10241b);padding:clamp(22px,4vw,44px) max(4vw,16px) 18px}
+header h1{font-size:clamp(28px,4.2vw,44px);line-height:1.08;text-wrap:balance;max-width:22ch}
+header p{margin:8px 0 0;max-width:68ch;opacity:.92}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar input,.bar select{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.bar input[type=search]{flex:1 1 220px}
+.bar input[type=number]{width:7.2rem}
+.bar label.check{display:flex;gap:6px;align-items:center;font-size:14px;min-height:44px}
+.bar input:focus-visible,.bar select:focus-visible,a:focus-visible,button:focus-visible,.card:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#count{color:var(--mute);font-size:14px}
+main{padding:18px max(4vw,16px) 48px;max-width:1360px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;text-align:left;cursor:pointer;width:100%}
+.card:hover{border-color:var(--gold)}
+.cov{width:96px;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;background:var(--chip);border-radius:6px;overflow:hidden}
+.cov img{max-width:100%;max-height:100%;display:block}
+.card h2{font-size:17px;line-height:1.2}
+.au{color:var(--mute);font-size:14px;margin:2px 0 6px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.tag{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--chip)}
+.tag.y{background:var(--green);color:var(--bg);font-weight:600}
+.tag.best{background:var(--gold);color:#1d2420;font-weight:600}
+.sum{font-size:14px;line-height:1.4;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.foot{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.price{font-weight:650}
+.now{font-size:12px;color:var(--now);font-weight:600}
+.shops{display:flex;gap:10px}
+.shops a{color:var(--green);font-weight:600;font-size:14px;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.empty{padding:36px;text-align:center;color:var(--mute)}
+.note{margin-top:22px;font-size:13.5px;color:var(--mute);max-width:75ch}
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:20;border:0}
+.panel{position:fixed;z-index:21;top:0;right:0;height:100%;width:min(460px,100%);background:var(--card);color:var(--ink);border-left:1px solid var(--line);padding:18px 18px 28px;overflow:auto;box-shadow:-12px 0 40px rgba(0,0,0,.18)}
+.panel[hidden],.backdrop[hidden]{display:none}
+.panel-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.panel h2{font-size:26px;line-height:1.15}
+.x{border:1px solid var(--line);background:var(--bg);border-radius:10px;min-width:44px;min-height:44px;cursor:pointer}
+.panel .cov{width:140px;margin:12px 0}
+.panel .sum{display:block;-webkit-line-clamp:unset;overflow:visible;white-space:pre-wrap}
+.meta{color:var(--mute);font-size:14px;margin:8px 0}
+.shop-box{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.shop-box b{font-size:18px}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0}
+@media(max-width:720px){.panel{width:100%}}
 </style>
 </head>
 <body>
-<style>
-header{background:var(--green);color:light-dark(#f6f3ea,#10241b);padding:clamp(24px,4vw,48px) max(5vw,16px) 22px}
-header h1{font-size:clamp(28px,4.4vw,46px);line-height:1.08;text-wrap:balance;max-width:20ch}
-header p{margin:10px 0 0;max-width:62ch;opacity:.9}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.bar input,.bar select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
-.bar input{flex:1 1 220px}
-.bar input:focus-visible,.bar select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-#count{color:var(--mute);font-size:14px;white-space:nowrap}
-</style>
 <header>
-  <h1>Χρυσές Λίστες 2018: τα βιβλία στο Skroutz</h1>
-  <p>48 βιβλία από τη λίστα της Elniplex, από τη μεγαλύτερη ηλικία στη μικρότερη. Τιμές και αξιολογήσεις όπως ήταν στο Skroutz στις 9–10/12/2026.</p>
+  <h1>Χρυσές Λίστες 2018–2026</h1>
+  <p>Όλα τα βιβλία των λιστών του Elniplex. Πέρασμα του ποντικιού ή κλικ σε ένα βιβλίο ανοίγει την περιγραφή. Οι τιμές είναι η χαμηλότερη που βρέθηκε στο Skroutz και στο BestPrice, χωρίς μεταφορικά.</p>
 </header>
 <div class="bar">
-  <input id="q" type="search" placeholder="Αναζήτηση τίτλου ή συγγραφέα" aria-label="Αναζήτηση">
-  <select id="age" aria-label="Ηλικία"><option value="">Όλες οι ηλικίες</option><option value="10">10+ και μεγαλύτεροι</option><option value="7">7–9</option><option value="5">5–6</option><option value="3">3–4</option></select>
-  <select id="cat" aria-label="Κατηγορία"><option value="">Όλες οι κατηγορίες</option></select>
-  <label style="display:flex;gap:6px;align-items:center;font-size:14px"><input id="av" type="checkbox" style="min-height:auto;width:18px;height:18px"> Μόνο διαθέσιμα</label>
+  <input id="q" type="search" placeholder="Τίτλος ή συγγραφέας" aria-label="Αναζήτηση">
+  <select id="year" aria-label="Χρονιά"><option value="">Όλες οι χρονιές</option></select>
+  <select id="age" aria-label="Ηλικία"><option value="">Όλες οι ηλικίες</option></select>
+  <select id="kind" aria-label="Κατηγορία"><option value="">Όλες οι κατηγορίες</option></select>
+  <select id="sort" aria-label="Ταξινόμηση">
+    <option value="year">Χρονιά, νεότερα</option>
+    <option value="title">Τίτλος</option>
+    <option value="price">Τιμή, φθηνότερα</option>
+    <option value="price-desc">Τιμή, ακριβότερα</option>
+  </select>
+  <input id="min" type="number" min="0" step="0.01" placeholder="Τιμή από" aria-label="Ελάχιστη τιμή">
+  <input id="max" type="number" min="0" step="0.01" placeholder="Τιμή έως" aria-label="Μέγιστη τιμή">
+  <label class="check"><input id="now" type="checkbox"> Άμεσα διαθέσιμο</label>
   <span id="count"></span>
 </div>
-<style>
-main{padding:22px max(5vw,16px) 56px;max-width:1320px;margin:0 auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:start}
-.cov{width:104px;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;background:var(--chip);border-radius:6px;overflow:hidden}
-.cov img{max-width:100%;max-height:100%;display:block;box-shadow:0 2px 8px rgba(0,0,0,.18)}
-.cov span{font-size:12px;color:var(--mute);text-align:center;padding:6px}
-.card h2{font-size:18px;line-height:1.2}
-.au{color:var(--mute);font-size:14px;margin:2px 0 8px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-.tag{font-size:12.5px;padding:2px 8px;border-radius:99px;background:var(--chip);white-space:nowrap}
-.tag.age{background:var(--green);color:var(--bg);font-weight:600}
-.sum{font-size:14.5px;line-height:1.45;margin:0 0 10px}
-.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;font-size:13px;color:var(--mute)}
-.meta b{color:var(--ink);font-weight:600}
-.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);flex-wrap:wrap}
-.price{font-size:18px;font-weight:600;white-space:nowrap}
-.price.na{font-size:14px;color:#b0413e;font-weight:500}
-.star{color:var(--gold);white-space:nowrap;font-size:14px}
-.go{font-size:14px;font-weight:600;color:var(--green);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-.empty{padding:40px;text-align:center;color:var(--mute)}
-.note{margin-top:28px;font-size:13.5px;color:var(--mute);max-width:70ch}
-@media(max-width:420px){.card{grid-template-columns:84px minmax(0,1fr)}.cov{width:84px}}
-</style>
 <main>
   <div class="grid" id="grid"></div>
-  <p class="note">Οι περιλήψεις είναι σύντομες δικές μας αποδόσεις και οι κατηγορίες είναι ενδεικτικές. Η ηλικία είναι η ελάχιστη που αναφέρει το Skroutz. Η τιμή είναι η χαμηλότερη ανάμεσα στα καταστήματα, χωρίς μεταφορικά. Λείπουν τα «Το νου σου» και «Κόκκινο», επειδή δεν υπάρχουν στο Skroutz.</p>
+  <p class="note">Η περιγραφή είναι η σύντομη παρουσίαση του Elniplex. «Άμεσα διαθέσιμο» σημαίνει ότι κάποιο κατάστημα στο Skroutz το έχει σε απόθεμα ή στο BestPrice γράφει άμεση διαθεσιμότητα. Όπου δεν έχει ελεγχθεί ακόμα η τιμή, ο σύνδεσμος ανοίγει την αναζήτηση.</p>
 </main>
+<button class="backdrop" id="backdrop" hidden aria-label="Κλείσιμο"></button>
+<aside class="panel" id="panel" hidden role="dialog" aria-modal="false" aria-labelledby="ptitle"></aside>
+<script src="books.js?v=2"></script>
 <script>
 {
-// [title, author, ageMin(0=άγνωστη), category, summary, pages, size, cover, price(null=μη διαθ.), rating, ratingCount, skroutzId]
-const B=[
-["Η γιαγιά μου σας χαιρετά και ζητάει συγγνώμη","Φρέντρικ Μπάκμαν",0,"Κοινωνικό μυθιστόρημα","Η εφτάχρονη Έλσα έχει για καλύτερη φίλη την εκκεντρική γιαγιά της. Όταν εκείνη πεθαίνει, της αφήνει γράμματα για τους γείτονες της πολυκατοικίας, και μέσα από αυτά η Έλσα γνωρίζει τις κρυμμένες ιστορίες τους.",512,"14×21, μαλακό",9.96,4.3,14,12347931],
-["Το αγόρι στο θεωρείο","Αγγελική Δαρλάση",15,"Εφηβικό · ιστορικό","Δύο ξεριζωμένα αδέλφια, ο Δρόσος και η Αρετή, ζουν σε ένα θεωρείο θεάτρου μαζί με μια άγνωστη γυναίκα που λέει πως είναι η μητέρα τους. Μια ιστορία για την προσφυγιά, την απώλεια και τη μνήμη, με στοιχεία μαγικού ρεαλισμού.",200,"14×21, μαλακό",8.64,4.3,3,13278801],
-["Αδύνατο","Catarina Sobral",13,"Γνώσεων · επιστήμη","Πώς δημιουργήθηκε ο κόσμος: από τη Μεγάλη Έκρηξη μέχρι τα άστρα, τους πλανήτες και τη ζωή, εξηγημένο με χιούμορ και τολμηρή εικονογράφηση.",40,"22×28,5, μαλακό",13.21,null,0,64542990],
-["Πρόσφυγες","Όουεν Κόλφερ, Άντριου Ντόνκιν",0,"Κόμικ · κοινωνικό","Ο Ίμπο από τη Γκάνα μένει μόνος όταν χάνονται τα αδέλφια του, και ξεκινά το επικίνδυνο ταξίδι μέσα από τη Σαχάρα και τη Μεσόγειο για να τα βρει στην Ευρώπη.",138,"21×14, μαλακό",4.77,null,0,12904298],
-["Ζήσε όπως ο Δον Κιχώτης","Μάνος Κοντολέων",10,"Κλασικό σε διασκευή","Ελεύθερη απόδοση του έργου του Θερβάντες: ένας άνθρωπος που διάβασε όλη του τη ζωή ιπποτικά βιβλία φορά μια σκουριασμένη πανοπλία και βγαίνει στον κόσμο να ζήσει τα όνειρά του.",200,"14×21, μαλακό",4.60,3.0,1,13427837],
-["Ο άνθρωπος φωτιά","Κωνσταντίνος Πατσαρός",10,"Εφηβικό · κοινωνικό","Καλοκαίρια σε ένα νησί, ανάμεσα σε ελαιώνες και μια αιωνόβια ελιά: μια ιστορία ενηλικίωσης με έντονες εικόνες, χιούμορ και συγκινητικές στιγμές.",192,"14×21, μαλακό",8.18,null,0,32414409],
-["Όταν ήρθαν για εμένα (Λέσχη αλλόκοτων πλασμάτων 2)","Γιώργος Κ. Παναγιωτάκης",10,"Φαντασίας","Η Μελίνα και οι φίλοι της βρίσκουν μπροστά τους έναν νέο εχθρό που χρησιμοποιεί την τεχνολογία για να σπέρνει ψέματα και συκοφαντίες. Φαντασία δεμένη με τη σημερινή πραγματικότητα.",168,"14×21, μαλακό",6.83,5.0,2,13519227],
-["Η απαγωγή του τραπεζίτη Ο' Μπράιαν","Δημήτρης Μαμαλούκας",10,"Αστυνομικό · μυστηρίου","Την πρώτη μέρα των καλοκαιρινών διακοπών, οι «4 ξεχωριστοί ντετέκτιβ» πάνε αναγκαστικά σε μια δεξίωση για μεγάλους και μπλέκονται στην απαγωγή ενός τραπεζίτη.",160,"14×21, μαλακό",6.00,null,0,12347920],
-["Το μυστικό καταφύγιο (Λέσχη αλλόκοτων πλασμάτων 1)","Γιώργος Κ. Παναγιωτάκης",10,"Φαντασίας","Ο Μάρκο έχει ένα πτερύγιο στην πλάτη και η Αλίλα κάτι εξίσου παράξενο. Παιδιά που δεν μοιάζουν με τα άλλα βρίσκουν ένα μυστικό καταφύγιο και ο ένας τον άλλον.",136,"14×21, μαλακό",6.07,5.0,4,12074461],
-["Ζει το ντόντο;","Μαρία Πιερή Στασινού",10,"Περιπέτεια · μυστηρίου","Μια ιστορία με πολλούς αφηγητές γύρω από ένα μυστηριώδες εύρημα και το εξαφανισμένο πουλί ντόντο. Τιμήθηκε με το Βραβείο της IBBY Κύπρου.",96,"14×21, μαλακό",4.60,null,0,12347925],
-["Η Ρουμπίνη των δασών","Λίνα Μουσιώνη",10,"Κοινωνικό · χιουμοριστικό","Η Ρουμπίνη έχει αλλάξει: κλείνεται στο δωμάτιό της και δεν μιλά σε κανέναν. Η μικρή της αδελφή, η Σμαράγδα, είναι σίγουρη πως κάτι τρέχει. Η εφηβεία από τη ματιά της μικρότερης αδελφής.",64,"14,5×20, μαλακό",6.93,null,0,56384157],
-["Ο Ασφοντυλίτης","Εύη Γεροκώστα",10,"Αληθινή ιστορία · παράδοση","Η ζωή του Μιχάλη Ρούσσου, του «κεντητή της πέτρας», που χάραζε σχέδια στις πέτρες του Ασφοντυλίτη, ενός οικισμού της Αμοργού που έμεινε ίδιος για αιώνες.",48,"14×20,5, μαλακό",5.95,null,0,13229677],
-["Κανένα πρόβλημα (Τα μυστήρια της Πένι Πέπερ 1)","Ουλρίκε Ράιλανς",9,"Μυστηρίου · χιουμοριστικό","Η Πένι θέλει τρία πράγματα: να αποκτήσει σκύλο, να γίνει ντετέκτιβ και να λύσει μια αληθινή υπόθεση. Με την παρέα της πιάνει την πρώτη της έρευνα. Ιδανικό για παιδιά που διστάζουν με το διάβασμα.",160,"15×21, σκληρό",8.11,4.9,151,10545193],
-["Ο πόλεμος που έσωσε τη ζωή μου","Κίμπερλι Μπρουμπέικερ Μπράντλεϊ",8,"Ιστορικό μυθιστόρημα","Στον Β' Παγκόσμιο Πόλεμο, η δεκάχρονη Έιντα, που έχει στραβοπόδι και μια σκληρή μητέρα, φεύγει με τον αδελφό της από το Λονδίνο και στην εξοχή ανακαλύπτει για πρώτη φορά τι σημαίνει φροντίδα και ελευθερία.",288,"14,5×20,5, μαλακό",11.38,5.0,1,13847184],
-["Ο μασκοφόρος εκδικητής","Σπύρος Γιαννακόπουλος",8,"Περιπέτεια · χιουμοριστικό","Οι γονείς του Άγη φεύγουν ταξίδι και τον αφήνουν με τον θείο Χάρη. Για να κάνουν κάτι δημιουργικό, οι δυο τους πλάθουν μια ιστορία με έναν μασκοφόρο ήρωα, και η φαντασία μπερδεύεται με την πραγματικότητα.",168,"14×21, μαλακό",6.15,null,0,13519228],
-["Χρονομπερδέματα 1 (Άλεξ και Πίκλας)","Κλαίρη Καμπάνη",8,"Μυστηρίου · φαντασίας","Ο παππούς του δωδεκάχρονου Άλεξ εξαφανίζεται. Ένα μυστικό σημείωμα οδηγεί τον Άλεξ και τον παράξενο γάτο του, τον Πίκλα, σε μια περιπέτεια μέσα στον χρόνο.",56,"14×21, μαλακό",5.25,null,0,13766934],
-["Οι περιπέτειες του Μάρκο Πόλο","Τζερόνιμο Στίλτον",7,"Περιπέτεια · ιστορικό","Ο Τζερόνιμο Στίλτον αφηγείται με χιούμορ το ταξίδι του Μάρκο Πόλο από τη Βενετία ως την αυλή του αυτοκράτορα της Κίνας τον 13ο αιώνα. Ένας τόμος σχεδόν 400 σελίδων.",392,"14×19, σκληρό",12.50,5.0,103,13229680],
-["Η Μι, ο Μο και το Ούφο","Δέσποινα Μάντζαρη",7,"Φαντασίας · χιουμοριστικό","Καλοκαιρινές διακοπές με βροχή, και ψάχνοντας τον γάτο τους τα παιδιά βρίσκουν ένα ούφο. Γρήγορη αφήγηση με πολλή φαντασία και χιούμορ.",216,"14×21, μαλακό",7.50,null,0,12347946],
-["Φιλαράκια","Μάνος Κοντολέων",7,"Κοινωνικό","Ένας παππούς και ο εγγονός του: ο ένας έχει την πείρα της ζωής και ο άλλος το παιχνίδι. Μαζί μαθαίνουν τι σημαίνει να βοηθάς και να νοιάζεσαι. Τρεις ιστορίες ενωμένες σε μία.",200,"14×21, μαλακό",9.76,5.0,1,13964383],
-["Το ημερολόγιο ενός εξερευνητή: Στην παγωμένη γη","Τζένη Κουτσοδημητροπούλου",7,"Περιπέτεια · γνώσεων","Ακολουθώντας το ημερολόγιο του καθηγητή Φίλιππου, ο ήρωας ταξιδεύει στους πάγους και λύνει γρίφους, μαθαίνοντας για τον πολικό κόσμο. Μυστήριο μαζί με γνώση.",128,"15×22, μαλακό",7.40,5.0,1,19373612],
-["Το βιβλίο που κουνιέται","Κρίκελ-Κράκελς",6,"Διαδραστικό","Ο αναγνώστης χτυπά, γυρίζει, φυσά και στρίβει το βιβλίο, και η ιστορία αντιδρά σε κάθε του κίνηση. Βιβλίο για να το παίζεις.",84,"23×23, σκληρό",11.25,null,0,13766937],
-["Παραμύθια με την Ξένια λίγο φοβιστικά","Ξένια Καλογεροπούλου",6,"Παραμύθια","Τέσσερα παραμύθια με στοιχειωμένους πύργους, δράκους, πονηρούς διαβόλους και ατρόμητους ήρωες, που τα αφηγείται η Ξένια Καλογεροπούλου.",80,"17×22, σκληρό",15.92,5.0,2,13447583],
-["Πινόκιο","Τζιάντα Φράντσια (από Κάρλο Κολόντι)",6,"Κλασικό παραμύθι","Η ιστορία του ξύλινου κούκλου που θέλει να γίνει αληθινό αγόρι, σε μεγάλη έκδοση με την εικονογράφηση της Μανουέλα Αντρεάνι.",80,"24,6×31, σκληρό",9.44,5.0,3,13390108],
-["Θεοί και θεές της μυθολογίας","Φρανσουάζ Ραχμίλ",6,"Μυθολογία","Οι θεοί του Ολύμπου με τις δικές τους ιστορίες, όχι μόνο ως βοηθοί των ηρώων, με την εντυπωσιακή εικονογράφηση της Σαρλότ Γκαστό.",72,"24×31, σκληρό",9.40,null,0,13459268],
-["Το δάσος που κοιμόταν","Ρεμπέκα Ντοτρεμέρ",6,"Εικονογραφημένο · παραμύθι","Δύο ταξιδιώτες περιπλανιούνται στο δάσος της Ωραίας Κοιμωμένης. Δεν είναι διασκευή του παραμυθιού αλλά ένα εικαστικό ταξίδι μέσα του.",64,"28×24, σκληρό",null,null,0,13370372],
-["Το πίσω μπαλκόνι","Φωτεινή Φραγκούλη",6,"Ποίηση · εικονογραφημένο","Η γάτα-συγγραφέας Πουπέτα Πουπετέλλη ανακαλύπτει στο πίσω μπαλκόνι τα ποιήματα της Μελένιας, της άλλης γάτας του σπιτιού.",48,"17×24, μαλακό",4.99,null,0,15093030],
-["Το ελαφοκάραβο","Ντάσκα Σλέιτερ",6,"Εικονογραφημένο · περιπέτεια","Ένα αλεπουδάκι γεμάτο απορίες σαλπάρει με ένα καράβι που έχει κέρατα ελαφιού, για να βρει απαντήσεις και φίλους στη θάλασσα.",48,"21×28, σκληρό",8.25,5.0,2,12978629],
-["Μέλισσες","Wojciech Grajkowski, Piotr Socha",5,"Γνώσεων · φύση","Τεράστιο εικονογραφημένο βιβλίο για τις μέλισσες: το σώμα τους, την κυψέλη, τους χορούς τους, τους φίλους και τους εχθρούς τους, και τη σχέση τους με τον άνθρωπο.",72,"27,5×38, σκληρό",17.09,5.0,9,14164012],
-["Φελίξ, ένα παραμύθι κι η ιστορία του κόσμου","Σταμάτης Κεσόγλου",5,"Παραμύθι · χιουμοριστικό","Ένα παραμύθι που ξεκινά με μια αγελάδα σε μια λιακάδα, περνά σε ένα αγόρι, έναν μάγο και το πρώτο αστέρι, και στο τέλος λέει όλη την ιστορία του κόσμου.",72,"15×20, σκληρό",3.82,null,0,13519231],
-["Στη μύτη του κουταβιού μια ακριδούλα","Ροδούλα Παππά",5,"Ποίηση (χαϊκού)","Οι τέσσερις εποχές μέσα από μικρά τρίστιχα ποιήματα, τα χαϊκού, με λεπτή εικονογράφηση ανατολίτικου ύφους.",54,"21,5×28,5, σκληρό",10.43,null,0,13100541],
-["Τα κίτρινα καπέλα","Κέλλυ Ματαθία-Κόβο",4,"Ιστορικό · κοινωνικό","Μια ιστορία για τον διωγμό των Εβραίων, που μιλά με σεβασμό για τον φόβο και την αδικία αλλά και για τη φιλία και την αλληλεγγύη.",48,"27,5×21, μαλακό",8.21,null,0,13404698],
-["Λιβερίνος και Ρικάρντα","Αγαθή Δημητρούκα",4,"Παραμύθι · έμμετρο","Ο μικροσκοπικός ξωτικός Λιβερίνος ερωτεύεται τη γιγάντισσα Ρικάρντα. Μια έμμετρη ιστορία αγάπης με ρομαντισμό και χιούμορ.",48,"17×24, μαλακό",3.80,null,0,13292205],
-["Αν","Αγαθή Δημητρούκα",4,"Ποιητικό εικονογραφημένο","Μια σειρά από «αν» που καλούν μικρούς και μεγάλους να τα συμπληρώσουν με τη δική τους φαντασία, σαν παιχνίδι.",40,"33,5×23,5, σκληρό",11.13,null,0,14390815],
-["Ο ρακοσυλλέκτης γάτος Μπαμ-Μπουμ και το φεγγάρι","Χρήστος Μπουλώτης",4,"Παραμύθι","Ο γάτος Μπαμ-Μπουμ ζει στη μεγάλη πλατεία και μαζεύει πράγματα που πετούν οι άλλοι. Μια τρυφερή ιστορία μαγικού ρεαλισμού με το φεγγάρι.",40,"21×29, σκληρό",9.90,5.0,1,13138815],
-["Στα κύματα της Έλλης","Αντώνης Παπαθεοδούλου",4,"Εικονογραφημένο · συναισθήματα","Τα συναισθήματα της μικρής Έλλης αλλάζουν συνεχώς, σαν κύματα, και η ιστορία τα παρουσιάζει σαν ταξίδι στη θάλασσα.",40,"21×29, σκληρό",9.05,null,0,32793764],
-["Τη μέρα που μεταμορφώθηκα σε πουλί","Ίνγκριντ Σαμπέρ",4,"Εικονογραφημένο","Την πρώτη μέρα στο σχολείο ένα αγόρι ερωτεύεται, και επειδή εκείνη αγαπά τα πουλιά, μεταμορφώνεται σε πουλί, όσο δύσκολο κι αν είναι αυτό.",40,"17×24, μαλακό",6.07,5.0,1,13370348],
-["Λυμένα κορδόνια","Ιωάννα Φαββατά",4,"Κοινωνικό · διαφορετικότητα","Η Σοφία θέλει παπούτσια με κορδόνια, και με αυτά ξεκινά ένα μαγικό ταξίδι στο δάσος. Μια διακριτική ιστορία για την αναπηρία και τη διαφορετικότητα.",40,"24×22, σκληρό",3.80,null,0,13178936],
-["Το λευκό λιοντάρι","Τζιμ Χέλμορ",4,"Εικονογραφημένο · αλλαγές","Ένα κοριτσάκι μετακομίζει σε νέο σπίτι και βρίσκει συντροφιά σε ένα φανταστικό λευκό λιοντάρι, ώσπου να κάνει αληθινούς φίλους.",40,"28×24, σκληρό",null,5.0,2,13178882],
-["Το Πετροκάραβο","Αγγελική Δαρλάση",4,"Λαϊκό παραμύθι","Ένα παραδοσιακό ελληνικό παραμύθι με ένα πέτρινο καράβι, ξαναγραμμένο ποιητικά από την Αγγελική Δαρλάση.",36,"22×22, σκληρό",8.55,null,0,11990487],
-["Πού πήγε ο παππούς;","Στέλλα Μιχαηλίδου",4,"Εικονογραφημένο · απώλεια","Μια γιαγιά απαντά με τρυφερότητα στις ερωτήσεις του εγγονιού της για τον θάνατο του παππού.",32,"24×24, σκληρό",8.99,3.5,2,13258555],
-["Φτου και βγαίνω","Ρομπ Χόντγκσον",3,"Εικονογραφημένο · χιουμοριστικό","Ένα κρυφτό με ανατροπές: έξυπνη ιστορία και ευρηματική εικονογράφηση για τους πολύ μικρούς.",40,"24×27,5, σκληρό",null,null,0,13847183],
-["Είσαι ένα θαύμα","Ρ. Τ. Παλάσιο",3,"Εικονογραφημένο · διαφορετικότητα","Ο Όγκι από το μυθιστόρημα «Θαύμα» σε βιβλίο για μικρά παιδιά, για το πώς βλέπουμε όσους μοιάζουν διαφορετικοί.",40,"29×21, σκληρό",null,null,0,12790485],
-["Η μέρα που τα κραγιόνια τα παράτησαν","Ντρου Ντέιγουολτ",3,"Εικονογραφημένο · χιουμοριστικό","Ο Ντάνκαν ανοίγει την κασετίνα του και βρίσκει γράμματα από τα κραγιόνια του, που παραπονιούνται και κάνουν απεργία.",38,"26×26, σκληρό",7.98,4.8,5,12925732],
-["Είναι καλό να έχεις ένα παπάκι","Isol",3,"Βιβλίο-παιχνίδι","Μια ιστορία που διαβάζεται από δύο πλευρές, μία του παιδιού και μία του παπιού, για να δούμε ότι τα πράγματα έχουν πάντα δύο όψεις.",34,"16×17, σκληρό",null,null,0,13212237],
-["Ένα κίτρινο φύλλο","Μιχάλης Μουλάκης",3,"Ποιητικό εικονογραφημένο","Η σύντομη διαδρομή ενός φθινοπωρινού φύλλου από το κλαδί στο χώμα γίνεται εικόνα για τον κύκλο της ζωής.",32,"22×22, σκληρό",7.13,null,0,12105265],
-["Το Γκρότλιν","Μπέντζι Ντέιβις",3,"Εικονογραφημένο · μυστήριο","Κάτι κλέβει πράγματα από τα σπίτια τη νύχτα. Ποιο είναι το μυστηριώδες Γκρότλιν; Ατμοσφαιρική ιστορία που παίζει με τον φόβο.",32,"23×30,5, σκληρό",7.67,4.6,20,14234912],
-["Ο λύκος που έπεσε από το βιβλίο του","Thierry Robberecht",3,"Εικονογραφημένο · χιουμοριστικό","Σε ένα ακατάστατο παιδικό δωμάτιο ένα βιβλίο πέφτει από το ράφι, και ο λύκος του βρίσκεται μόνος να ψάχνει μια ιστορία να χωρέσει.",32,"28×23, σκληρό",7.98,5.0,2,13491750],
-["Το βρήκα! Η μεγάλη εφεύρεση","Θοδωρής Παπαϊωάννου",3,"Εικονογραφημένο · χιουμοριστικό","Ο εφευρέτης Μάξιμος Φλου ψάχνει μανιωδώς κάτι πολύ σημαντικό. Μια έξυπνη ιστορία για όσα χάνουμε όταν είμαστε απορροφημένοι.",32,"21×29, σκληρό",null,null,0,11463925]
-];
-const COVERS=["https://d.scdn.gr/images/sku_main_images/012347/12347931/20211104162426_i_giagia_mou_sas_chaireta_kai_zitaei_sygnomi.jpeg", "https://b.scdn.gr/images/sku_main_images/013278/13278801/20200219105331_to_agori_sto_theoreio.jpeg", "https://d.scdn.gr/images/sku_main_images/064542/64542990/20251208101406_adynato.jpeg", "https://d.scdn.gr/images/sku_main_images/012904/12904298/20200219105213_prosfyges.jpeg", "https://b.scdn.gr/images/sku_main_images/013427/13427837/20200219105407_zise_opos_o_don_kichotis.jpeg", "https://a.scdn.gr/images/sku_main_images/032414/32414409/20220120110428_o_anthropos_fotia.jpeg", "https://c.scdn.gr/images/sku_main_images/013519/13519227/20211108114723_leschi_allokoton_plasmaton_otan_irthan_gia_emena.jpeg", "https://d.scdn.gr/images/sku_main_images/012347/12347920/20200219111122_i_apagogi_tou_trapeziti_o_mpraian.jpeg", "https://d.scdn.gr/images/sku_main_images/012074/12074461/20200219105050_leschi_allokoton_plasmaton_to_mystiko_katafygio.jpeg", "https://c.scdn.gr/images/sku_main_images/012347/12347925/20211201090356_zei_to_ntonto.jpeg", "https://b.scdn.gr/images/sku_main_images/056384/56384157/20250121102332_i_roumpini_ton_dason_lina_mousioni.jpeg", "https://a.scdn.gr/images/sku_main_images/013229/13229677/20200219105357_asfontylitis.jpeg", "https://c.scdn.gr/images/sku_main_images/010545/10545193/20200219104648_ta_mystiria_tis_peni_peper_kanena_provlima.jpeg", "https://d.scdn.gr/images/sku_main_images/013847/13847184/20210527135626_o_polemos_pou_esose_ti_zoi_mou.jpeg", "https://b.scdn.gr/images/sku_main_images/013519/13519228/20200219105414_o_maskoforos_ekdikitis.jpeg", "https://d.scdn.gr/images/sku_main_images/013766/13766934/20200219105424_alex_kai_piklas_chronomperdemata_1.jpeg", "https://b.scdn.gr/images/sku_main_images/013229/13229680/20200219105358_oi_peripeteies_tou_marko_polo.jpeg", "https://b.scdn.gr/images/sku_main_images/012347/12347946/20250113170901_i_mi_o_mo_kai_to_oufo.jpeg", "https://a.scdn.gr/images/sku_main_images/013964/13964383/20200219105427_filarakia.jpeg", "https://a.scdn.gr/images/sku_main_images/019373/19373612/20220908160858_to_imerologio_enos_exereyniti_stin_pagomeni_gi.jpeg", "https://c.scdn.gr/images/sku_main_images/013766/13766937/20220131150841_to_vivlio_pou_kounietai.jpeg", "https://c.scdn.gr/images/sku_main_images/013447/13447583/20241219162746_paramythia_me_tin_xenia_ligo_fovistika.jpeg", "https://b.scdn.gr/images/sku_main_images/013390/13390108/20211215160959_pinokio.jpeg", "https://b.scdn.gr/images/sku_main_images/013459/13459268/20200219105408_theoi_kai_thees_tis_mythologias.jpeg", "", "https://b.scdn.gr/images/sku_main_images/015093/15093030/20200219105531_to_piso_mpalkoni.jpeg", "https://a.scdn.gr/images/sku_main_images/012978/12978629/20241211151800_to_elafokaravo.jpeg", "https://a.scdn.gr/images/sku_main_images/014164/14164012/20211022165521_melisses.jpeg", "https://a.scdn.gr/images/sku_main_images/013519/13519231/20210527135427_felix_ena_paramythi_ki_i_istoria_tou_kosmou.jpeg", "https://a.scdn.gr/images/sku_main_images/013100/13100541/20200219105246_sti_myti_tou_koutaviou_mia_akridoula.jpeg", "https://d.scdn.gr/images/sku_main_images/013404/13404698/20221107111832_ta_kitrina_kapela.jpeg", "https://c.scdn.gr/images/sku_main_images/013292/13292205/20200219105352_liverinos_kai_rikarnta.jpeg", "https://a.scdn.gr/images/sku_main_images/014390/14390815/20200219105448_an.jpeg", "https://c.scdn.gr/images/sku_main_images/013138/13138815/20200219105350_o_rakosyllektis_gatos_mpam_mpoum_kai_to_fegari.jpeg", "https://d.scdn.gr/images/sku_main_images/032793/32793764/20220131154753_sta_kymata_tis_ellis_sklirodeto.jpeg", "https://b.scdn.gr/images/sku_main_images/013370/13370348/20200219105343_i_mera_pou_metamorfothika_se_pouli.jpeg", "https://b.scdn.gr/images/sku_main_images/013178/13178936/20200219105342_lymena_kordonia.jpeg", "https://b.scdn.gr/images/sku_main_images/013178/13178882/20210527135423_to_leyko_liontari.jpeg", "https://d.scdn.gr/images/sku_main_images/011990/11990487/20200219110720_to_petrokaravo.jpeg", "https://a.scdn.gr/images/sku_main_images/013258/13258555/20210706130130_pou_pige_o_pappous.jpeg", "", "", "https://c.scdn.gr/images/sku_main_images/012925/12925732/20200219105220_i_mera_pou_ta_kragionia_ta_paratisan.jpeg", "", "https://c.scdn.gr/images/sku_main_images/012105/12105265/20200219105018_ena_kitrino_fyllo.jpeg", "https://d.scdn.gr/images/sku_main_images/014234/14234912/20200219105435_to_grotlin.jpeg", "https://b.scdn.gr/images/sku_main_images/013491/13491750/20250120160808_o_lykos_pou_epese_apo_to_vivlio_tou.jpeg", ""];
-const MISSING=new Set(COVERS.map((u,i)=>u?-1:i));
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=n=>n.toFixed(2).replace('.',',')+' €';
-const cats=[...new Set(B.map(b=>b[3].split(' · ')[0]))].sort((a,b)=>a.localeCompare(b,'el'));
-const catSel=document.getElementById('cat');
-catSel.insertAdjacentHTML('beforeend',cats.map(c=>`<option>${esc(c)}</option>`).join(''));
-const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-const grid=document.getElementById('grid'),cnt=document.getElementById('count');
-function card(b,i){
-  const [t,a,age,cat,sum,pg,size,price,rv,rc,id]=b;
-    const cov=MISSING.has(i)?`<span>Χωρίς εξώφυλλο</span>`:`<img src="${COVERS[i]}" referrerpolicy="no-referrer" alt="Εξώφυλλο: ${esc(t)}" loading="lazy">`;
-  const tags=cat.split(' · ').map(c=>`<span class="tag">${esc(c)}</span>`).join('');
-  return `<article class="card"><div class="cov">${cov}</div><div>
-  <h2>${esc(t)}</h2><div class="au">${esc(a)}</div>
-  <div class="tags"><span class="tag age">${age?'από '+age+' ετών':'έφηβοι / ενήλικες'}</span>${tags}</div>
-  <p class="sum">${esc(sum)}</p>
-  <div class="meta"><span><b>${pg}</b> σελίδες</span><span><b>${esc(size)}</b> εκ.</span></div>
-  <div class="foot">${price==null?'<span class="price na">Μη διαθέσιμο</span>':`<span class="price">${fmt(price)}</span>`}
-  <span class="star">${rv?'★ '+rv.toFixed(1).replace('.',',')+' ('+rc+')':'<span style="color:var(--mute)">χωρίς αξιολόγηση</span>'}</span>
-  <a class="go" href="https://www.skroutz.gr/s/${id}" target="_blank" rel="noopener">Skroutz →</a></div>
-  </div></article>`;
+const BOOKS = window.BOOKS || [];
+const $ = id => document.getElementById(id);
+const norm = s => String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ς/g,"σ").toLowerCase();
+const esc = s => String(s??"").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const euro = n => n==null ? "" : n.toFixed(2).replace(".",",")+" €";
+const money = b => {
+  const xs = [b.sk && b.sk.price, b.bp && b.bp.price].filter(n => typeof n === "number");
+  return xs.length ? Math.min(...xs) : null;
+};
+const immediate = b => !!(b.sk && b.sk.now) || !!(b.bp && b.bp.now);
+const searchSk = b => (b.sk && b.sk.url) || ("https://www.skroutz.gr/search?keyphrase="+encodeURIComponent(b.q));
+const searchBp = b => (b.bp && b.bp.url) || ("https://www.bestprice.gr/search?q="+encodeURIComponent(b.q));
+function fill(sel, values){
+  sel.insertAdjacentHTML("beforeend", values.map(v => '<option value="'+esc(v)+'">'+esc(v)+'</option>').join(""));
+}
+fill($("year"), [...new Set(BOOKS.map(b=>String(b.y)))].sort((a,b)=>b-a));
+fill($("age"), ["0-3 ετών","4-7 ετών","8-11 ετών","12+ ετών"]);
+fill($("kind"), [...new Set(BOOKS.flatMap(b=>b.kinds))].sort((a,b)=>a.localeCompare(b,"el")));
+const grid = $("grid"), panel = $("panel"), backdrop = $("backdrop");
+let pinned = false, current = null, hoverT, closeT;
+function shopLine(name, href, shop){
+  const price = shop && typeof shop.price === "number" ? euro(shop.price) : "αναζήτηση";
+  const now = shop && shop.now ? '<span class="now">Άμεσα διαθέσιμο</span>' : (shop ? '<span class="au">όχι άμεσα</span>' : "");
+  return '<div class="shop-box"><div><a href="'+esc(href)+'" target="_blank" rel="noopener">'+name+'</a><div>'+now+'</div></div><b>'+price+'</b></div>';
+}
+function drawPanel(b){
+  const tags = ['<span class="tag y">'+b.y+'</span>']
+    .concat(b.ageLabels.map(a=>'<span class="tag">'+esc(a)+'</span>'))
+    .concat(b.kinds.map(k=>'<span class="tag'+(k==="Best of the best"?" best":"")+'">'+esc(k)+'</span>'))
+    .join("");
+  panel.innerHTML =
+    '<div class="panel-top"><h2 id="ptitle">'+esc(b.t)+'</h2><button class="x" id="x" type="button" aria-label="Κλείσιμο">×</button></div>'+
+    '<div class="au">'+esc(b.a)+'</div>'+
+    '<div class="tags">'+tags+'</div>'+
+    (b.c?'<div class="cov"><img src="'+esc(b.c)+'" alt=""></div>':'')+
+    '<p class="meta">'+(b.i?'Εικονογράφηση: '+esc(b.i)+'<br>':'')+(b.p?'Εκδόσεις '+esc(b.p):'')+'</p>'+
+    '<p class="sum">'+esc(b.s||"Δεν υπάρχει σύντομη περιγραφή σε αυτή την καρτέλα.")+'</p>'+
+    '<p class="hint"><a href="'+esc(b.e)+'" target="_blank" rel="noopener">Ολόκληρη παρουσίαση στο Elniplex</a></p>'+
+    shopLine("Skroutz", searchSk(b), b.sk)+
+    shopLine("BestPrice", searchBp(b), b.bp)+
+    (b.buy?'<p class="hint"><a href="'+esc(b.buy)+'" target="_blank" rel="noopener">Σελίδα αγοράς</a></p>':'')+
+    '<p class="hint" id="pinhint">'+(pinned?"Μένει ανοιχτό. Πάτα × ή Escape.":"Κλικ στο βιβλίο για να μείνει ανοιχτό.")+'</p>';
+  $("x").onclick = () => close(true);
+}
+function open(b, pin){
+  current = b.id;
+  if (pin) pinned = true;
+  panel.hidden = false;
+  backdrop.hidden = !pinned;
+  panel.setAttribute("aria-modal", pinned ? "true" : "false");
+  drawPanel(b);
+}
+function close(force){
+  if (pinned && !force) return;
+  pinned = false;
+  current = null;
+  panel.hidden = true;
+  backdrop.hidden = true;
+}
+function scheduleClose(){
+  clearTimeout(closeT);
+  closeT = setTimeout(() => { if (!pinned) close(true); }, 280);
+}
+backdrop.onclick = () => close(true);
+document.addEventListener("keydown", e => { if (e.key === "Escape") close(true); });
+panel.addEventListener("mouseenter", () => clearTimeout(closeT));
+panel.addEventListener("mouseleave", scheduleClose);
+function card(b){
+  const price = money(b);
+  const tags = ['<span class="tag y">'+b.y+'</span>']
+    .concat(b.ages.slice(0,2).map(a=>'<span class="tag">'+esc(a)+'</span>'))
+    .concat(b.kinds.slice(0,2).map(k=>'<span class="tag'+( /best/i.test(k)?" best":"")+'">'+esc(k)+'</span>'))
+    .join("");
+  return '<article class="card" tabindex="0" data-id="'+b.id+'">'+
+    '<div class="cov">'+(b.c?'<img src="'+esc(b.c)+'" alt="" loading="lazy">':'<span class="au">χωρίς εξώφυλλο</span>')+'</div>'+
+    '<div><h2>'+esc(b.t)+'</h2><div class="au">'+esc(b.a)+'</div><div class="tags">'+tags+'</div>'+
+    '<p class="sum">'+esc(b.s)+'</p>'+
+    '<div class="foot"><span class="price">'+(price==null?"—":euro(price))+(immediate(b)?' <span class="now">άμεσα</span>':'')+'</span>'+
+    '<span class="shops"><a href="'+esc(searchSk(b))+'" target="_blank" rel="noopener">Skroutz</a><a href="'+esc(searchBp(b))+'" target="_blank" rel="noopener">BestPrice</a></span></div></div></article>';
 }
 function render(){
-  const q=norm(document.getElementById('q').value.trim());
-  const ag=document.getElementById('age').value, c=catSel.value, av=document.getElementById('av').checked;
-  const out=[];
-  B.forEach((b,i)=>{
-    if(q&&!norm(b[0]+' '+b[1]).includes(q))return;
-    if(c&&b[3].split(' · ')[0]!==c)return;
-    if(av&&b[7]==null)return;
-    if(ag){const x=b[2]||99;if(ag==='10'&&x<10)return;if(ag==='7'&&(x<7||x>9))return;if(ag==='5'&&(x<5||x>6))return;if(ag==='3'&&(x<3||x>4))return}
-    out.push(card(b,i));
+  const q = norm($("q").value.trim());
+  const year = $("year").value, age = $("age").value, kind = $("kind").value;
+  const min = parseFloat($("min").value), max = parseFloat($("max").value);
+  const onlyNow = $("now").checked;
+  const sort = $("sort").value;
+  let list = BOOKS.filter(b => {
+    if (q && !norm(b.t+" "+b.a).includes(q)) return false;
+    if (year && String(b.y) !== year) return false;
+    if (age && !b.ages.includes(age)) return false;
+    if (kind && !b.kinds.includes(kind)) return false;
+    const price = money(b);
+    if (!Number.isNaN(min) && (price==null || price < min)) return false;
+    if (!Number.isNaN(max) && (price==null || price > max)) return false;
+    if (onlyNow && !immediate(b)) return false;
+    return true;
   });
-  grid.innerHTML=out.length?out.join(''):'<div class="empty">Κανένα βιβλίο δεν ταιριάζει στα φίλτρα.</div>';
-  cnt.textContent=out.length+' από '+B.length+' βιβλία';
+  list.sort((a,b) => {
+    if (sort === "title") return a.t.localeCompare(b.t, "el");
+    if (sort === "price" || sort === "price-desc") {
+      const pa = money(a), pb = money(b);
+      if (pa==null && pb==null) return b.y-a.y;
+      if (pa==null) return 1;
+      if (pb==null) return -1;
+      return sort === "price" ? pa-pb : pb-pa;
+    }
+    return b.y-a.y || a.t.localeCompare(b.t, "el");
+  });
+  grid.innerHTML = list.length ? list.map(card).join("") : '<div class="empty">Κανένα βιβλίο δεν ταιριάζει.</div>';
+  $("count").textContent = list.length+" από "+BOOKS.length;
 }
-['q','age','cat','av'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+grid.addEventListener("mouseover", e => {
+  const el = e.target.closest(".card");
+  if (!el) return;
+  if (e.relatedTarget && el.contains(e.relatedTarget)) return;
+  if (el.dataset.id === String(current) && !panel.hidden) return;
+  clearTimeout(hoverT);
+  hoverT = setTimeout(() => {
+    const b = BOOKS.find(x => String(x.id) === el.dataset.id);
+    if (b && !pinned) open(b, false);
+  }, 220);
+});
+grid.addEventListener("mouseout", e => {
+  const el = e.target.closest(".card");
+  if (!el || (e.relatedTarget && el.contains(e.relatedTarget))) return;
+  clearTimeout(hoverT);
+  scheduleClose();
+});
+grid.addEventListener("click", e => {
+  const link = e.target.closest("a");
+  if (link) return;
+  const el = e.target.closest(".card");
+  if (!el) return;
+  const b = BOOKS.find(x => String(x.id) === el.dataset.id);
+  if (!b) return;
+  if (pinned && current === b.id) close(true);
+  else open(b, true);
+});
+grid.addEventListener("keydown", e => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const el = e.target.closest(".card");
+  if (!el) return;
+  e.preventDefault();
+  const b = BOOKS.find(x => String(x.id) === el.dataset.id);
+  if (b) open(b, true);
+});
+["q","year","age","kind","sort","min","max","now"].forEach(id => $(id).addEventListener("input", render));
 render();
 }
 </script>
